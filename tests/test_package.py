@@ -77,9 +77,17 @@ agentskills validate "$(dirname "$file")" || status=1
 done
 exit $status""",
     ),
+    "timber_check": (
+        'steps["timber_check"].check.command.argv.join(" ")',
+        "timber check",
+    ),
     "timber_commit_msg": (
         'steps["timber_commit_msg"].fix.command.argv.join(" ")',
         "timber review commit-msg {{commit_msg_file}}",
+    ),
+    "timber_post_commit": (
+        'steps["timber_post_commit"].check.command.argv.join(" ")',
+        "timber check HEAD^..HEAD",
     ),
 }
 

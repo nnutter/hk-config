@@ -38,7 +38,9 @@ Amending hk's `Config.pkl` directly also works, but then its version must equal 
 | `gohawk` | `gohawk ./...` on `**/*.go` |
 | `mdlint` | `mdlint format --check` and `mdlint check --no-fix` to check, `mdlint format` and `mdlint check --fix` to fix, on `**/*.md` and `**/*.markdown` |
 | `skills_ref` | `agentskills validate` on each `**/SKILL.md`, no fix |
+| `timber_check` | `timber check` on commit messages ahead of upstream, no fix |
 | `timber_commit_msg` | `timber review commit-msg` in a `commit-msg` hook |
+| `timber_post_commit` | `timber check HEAD^..HEAD` in a `post-commit` hook, no fix |
 
 The Go builtins run at the `go.mod` workspace and need a Go toolchain.
 `go_generate` only fixes, so a check hook skips it and the hooks that rewrite files run it first in the `go` group, before the steps that format its output.
