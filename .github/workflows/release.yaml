@@ -68,8 +68,11 @@ jobs:
           echo "TAG=$tag" >>"$GITHUB_ENV"
           echo "VERSION=$version" >>"$GITHUB_ENV"
       # Re-runs the checks and the package tests against the release version,
-      # then writes the artifacts that get uploaded.
+      # then writes the artifacts that get uploaded. Skip `timber_check`
+      # because the tag checkout is a detached HEAD with no configured upstream.
       - run: mise run check
+        env:
+          HK_SKIP_STEPS: timber_check
       - run: mise run package
       - name: Publish the GitHub release
         env:

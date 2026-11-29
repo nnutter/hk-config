@@ -78,8 +78,16 @@ done
 exit $status""",
     ),
     "timber_check": (
-        'steps["timber_check"].check.command.argv.join(" ")',
-        "timber check",
+        'steps["timber_check"].check.command',
+        """\
+if [ -n "${GITHUB_BASE_REF:-}" ]; then
+  case "${GITHUB_REF:-}" in
+    refs/pull/*/merge) timber check HEAD^1..HEAD^2 ;;
+    *) timber check "origin/${GITHUB_BASE_REF}..HEAD" ;;
+  esac
+else
+  timber check
+fi""",
     ),
     "timber_commit_msg": (
         'steps["timber_commit_msg"].fix.command.argv.join(" ")',
@@ -99,6 +107,18 @@ HOOKS = {
     "check runs the default steps": (
         'Hooks.check(List()).steps.containsKey("mdlint")',
         "true",
+    ),
+    "check validates commit messages ahead of upstream": (
+        'Hooks.check(List()).steps.containsKey("timber_check")',
+        "true",
+    ),
+    "fix skips the commit check": (
+        'Hooks.fix(List()).steps.containsKey("timber_check")',
+        "false",
+    ),
+    "pre-commit skips the commit check": (
+        'Hooks.preCommit(List()).steps.containsKey("timber_check")',
+        "false",
     ),
     "defaults leave the groups out": (
         'Hooks.check(List()).steps.containsKey("skills_ref")',
@@ -180,8 +200,12 @@ HOOKS = {
         'Hooks.commitMsg().steps.containsKey("change-id")',
         "true",
     ),
+    "post-commit checks the HEAD commit message": (
+        'Hooks.postCommit().steps.containsKey("timber_post_commit")',
+        "true",
+    ),
     "all exposes every hook": (
-        'Hooks.all(List("go")).containsKey("commit-msg")',
+        'Hooks.all(List("go")).containsKey("post-commit")',
         "true",
     ),
 }

@@ -1,18 +1,34 @@
 import "../Config.pkl" as Config
 
-/// Checks commit messages ahead of upstream with timber.
+/// Checks commit messages ahead of upstream (or in a GitHub pull request) with
+/// timber.
 ///
-/// Runs `timber check` (which defaults to `@{upstream}..HEAD`) as a read-only
-/// check with no file glob so it validates the branch's commits regardless of
-/// which files changed.
+/// Locally, runs `timber check` (which defaults to `@{upstream}..HEAD`). In
+/// GitHub Actions pull requests (`GITHUB_BASE_REF` set), checks `HEAD^1..HEAD^2`
+/// for the default `refs/pull/*/merge` checkout (excluding GitHub's synthetic
+/// merge commit) or `origin/$GITHUB_BASE_REF..HEAD` when the PR head is checked
+/// out directly. PR workflows need `fetch-depth: 0` (and can set
+/// `filter: blob:none`) so the commit history is present.
 timber_check = new Config.Step {
   check = new Config.CommandSpec {
-    command = new Config.Command { argv = List("timber", "check") }
+    command =
+      """
+      if [ -n "${GITHUB_BASE_REF:-}" ]; then
+        case "${GITHUB_REF:-}" in
+          refs/pull/*/merge) timber check HEAD^1..HEAD^2 ;;
+          *) timber check "origin/${GITHUB_BASE_REF}..HEAD" ;;
+        esac
+      else
+        timber check
+      fi
+      """
     effect = "read"
   }
   tests {
     local const gitCommit =
       "git -c user.name=Test -c user.email=test@example.com -c commit.gpgsign=false -c core.hooksPath=/dev/null commit --allow-empty -q"
+    local const gitMerge =
+      "git -c user.name=Test -c user.email=test@example.com -c commit.gpgsign=false -c core.hooksPath=/dev/null merge --no-ff -q"
     local const gitInitWithUpstream =
       """
       git init -q -b main
@@ -22,6 +38,10 @@ timber_check = new Config.Step {
       """
     ["check valid commit"] = new Config.StepTest {
       tmpdir = true
+      env {
+        ["GITHUB_BASE_REF"] = ""
+        ["GITHUB_REF"] = ""
+      }
       before =
         """
         \(gitInitWithUpstream)
@@ -31,12 +51,66 @@ timber_check = new Config.Step {
     }
     ["check missing change-id"] = new Config.StepTest {
       tmpdir = true
+      env {
+        ["GITHUB_BASE_REF"] = ""
+        ["GITHUB_REF"] = ""
+      }
       before =
         """
         \(gitInitWithUpstream)
         \(gitCommit) -m "Add feature"
         """
       expect { code = 1 }
+    }
+    ["check PR merge commit"] = new Config.StepTest {
+      tmpdir = true
+      env {
+        ["GITHUB_BASE_REF"] = "main"
+        ["GITHUB_REF"] = "refs/pull/1/merge"
+      }
+      before =
+        """
+        git init -q -b main
+        \(gitCommit) -m "Initial commit"
+        git checkout -q -b feature
+        \(gitCommit) -m "Add feature" -m "Change-Id: I1234567890abcdef1234567890abcdef12345678"
+        git checkout -q main
+        \(gitMerge) -m "Merge feature into main" feature
+        """
+      expect { code = 0 }
+    }
+    ["check PR merge commit missing change-id"] = new Config.StepTest {
+      tmpdir = true
+      env {
+        ["GITHUB_BASE_REF"] = "main"
+        ["GITHUB_REF"] = "refs/pull/1/merge"
+      }
+      before =
+        """
+        git init -q -b main
+        \(gitCommit) -m "Initial commit"
+        git checkout -q -b feature
+        \(gitCommit) -m "Add feature"
+        git checkout -q main
+        \(gitMerge) -m "Merge feature into main" feature
+        """
+      expect { code = 1 }
+    }
+    ["check PR head checkout"] = new Config.StepTest {
+      tmpdir = true
+      env {
+        ["GITHUB_BASE_REF"] = "main"
+        ["GITHUB_REF"] = "refs/heads/feature"
+      }
+      before =
+        """
+        git init -q -b main
+        \(gitCommit) -m "Initial commit"
+        git update-ref refs/remotes/origin/main HEAD
+        git checkout -q -b feature
+        \(gitCommit) -m "Add feature" -m "Change-Id: I1234567890abcdef1234567890abcdef12345678"
+        """
+      expect { code = 0 }
     }
   }
 }
