@@ -1,0 +1,36 @@
+import "../Config.pkl" as Config
+
+/// Checks the HEAD commit message with timber in a post-commit hook.
+///
+/// Runs `timber check HEAD^..HEAD` as a read-only check with no file glob so
+/// it validates the commit that was just created.
+timber_post_commit = new Config.Step {
+  check = new Config.CommandSpec {
+    command = new Config.Command { argv = List("timber", "check", "HEAD^..HEAD") }
+    effect = "read"
+  }
+  tests {
+    local const gitCommit =
+      "git -c user.name=Test -c user.email=test@example.com -c commit.gpgsign=false -c core.hooksPath=/dev/null commit --allow-empty -q"
+    ["check valid commit"] = new Config.StepTest {
+      tmpdir = true
+      before =
+        """
+        git init -q
+        \(gitCommit) -m "Initial commit"
+        \(gitCommit) -m "Add feature" -m "Change-Id: I1234567890abcdef1234567890abcdef12345678"
+        """
+      expect { code = 0 }
+    }
+    ["check missing change-id"] = new Config.StepTest {
+      tmpdir = true
+      before =
+        """
+        git init -q
+        \(gitCommit) -m "Initial commit"
+        \(gitCommit) -m "Add feature"
+        """
+      expect { code = 1 }
+    }
+  }
+}
