@@ -28,6 +28,7 @@ description = "Install hk's git hooks in this checkout"
 run = "hk install"
 
 [tasks.check]
+alias = ["validate", "test"]
 description = "Validate the config, then run hk's checks and the package tests"
 run = [
   # ty resolves `pytest` from the project environment, so it must exist first.
