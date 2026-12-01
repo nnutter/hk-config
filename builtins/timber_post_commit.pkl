@@ -12,11 +12,16 @@ timber_post_commit = new Config.Step {
   tests {
     local const gitCommit =
       "git -c user.name=Test -c user.email=test@example.com -c commit.gpgsign=false -c core.hooksPath=/dev/null commit --allow-empty -q"
+    local const gitInit =
+      """
+      unset $(git rev-parse --local-env-vars)
+      git init -q
+      """
     ["check valid commit"] = new Config.StepTest {
       tmpdir = true
       before =
         """
-        git init -q
+        \(gitInit)
         \(gitCommit) -m "Initial commit"
         \(gitCommit) -m "Add feature" -m "Change-Id: I1234567890abcdef1234567890abcdef12345678"
         """
@@ -26,7 +31,7 @@ timber_post_commit = new Config.Step {
       tmpdir = true
       before =
         """
-        git init -q
+        \(gitInit)
         \(gitCommit) -m "Initial commit"
         \(gitCommit) -m "Add feature"
         """

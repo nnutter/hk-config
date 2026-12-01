@@ -29,9 +29,14 @@ timber_check = new Config.Step {
       "git -c user.name=Test -c user.email=test@example.com -c commit.gpgsign=false -c core.hooksPath=/dev/null commit --allow-empty -q"
     local const gitMerge =
       "git -c user.name=Test -c user.email=test@example.com -c commit.gpgsign=false -c core.hooksPath=/dev/null merge --no-ff -q"
+    local const gitInit =
+      """
+      unset $(git rev-parse --local-env-vars)
+      git init -q -b main
+      """
     local const gitInitWithUpstream =
       """
-      git init -q -b main
+      \(gitInit)
       \(gitCommit) -m "Initial commit"
       git checkout -q -b feature
       git branch --set-upstream-to=main feature >/dev/null
@@ -70,7 +75,7 @@ timber_check = new Config.Step {
       }
       before =
         """
-        git init -q -b main
+        \(gitInit)
         \(gitCommit) -m "Initial commit"
         git checkout -q -b feature
         \(gitCommit) -m "Add feature" -m "Change-Id: I1234567890abcdef1234567890abcdef12345678"
@@ -87,7 +92,7 @@ timber_check = new Config.Step {
       }
       before =
         """
-        git init -q -b main
+        \(gitInit)
         \(gitCommit) -m "Initial commit"
         git checkout -q -b feature
         \(gitCommit) -m "Add feature"
@@ -104,7 +109,7 @@ timber_check = new Config.Step {
       }
       before =
         """
-        git init -q -b main
+        \(gitInit)
         \(gitCommit) -m "Initial commit"
         git update-ref refs/remotes/origin/main HEAD
         git checkout -q -b feature
