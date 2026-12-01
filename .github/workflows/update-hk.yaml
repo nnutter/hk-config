@@ -84,6 +84,7 @@ jobs:
           git config user.name "${APP_SLUG}[bot]"
           git config user.email "$user_id+${APP_SLUG}[bot]@users.noreply.github.com"
           git checkout -B "$branch"
+          mise run setup
           git commit -am "Update hk to v$HK_VERSION"
           git push --force \
             "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" \
