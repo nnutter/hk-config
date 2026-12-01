@@ -170,7 +170,13 @@ constable = new Config.Step {
     ["fix unsorted methods"] = new Config.StepTest {
       run = "fix"
       tmpdir = true
-      before = "git init -q . && git add -A && git -c user.email=a@b -c user.name=a commit -qm init"
+      before =
+        """
+        unset $(git rev-parse --local-env-vars)
+        git init -q .
+        git add -A
+        git -c user.email=a@b -c user.name=a -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -qm init
+        """
       write {
         ["go.mod"] = "module example.com/test\n\ngo 1.21\n"
         ["main.go"] = unsortedMethods
