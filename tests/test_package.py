@@ -80,14 +80,19 @@ exit $status""",
     "timber_check": (
         'steps["timber_check"].check.command',
         """\
+set -- check
+if [ -n "${CI+x}" ]; then
+  set -- "$@" --ci
+fi
+
 if [ -n "${GITHUB_BASE_REF:-}" ]; then
   case "${GITHUB_REF:-}" in
-    refs/pull/*/merge) timber check HEAD^1..HEAD^2 ;;
-    *) timber check "origin/${GITHUB_BASE_REF}..HEAD" ;;
+    refs/pull/*/merge) set -- "$@" HEAD^1..HEAD^2 ;;
+    *) set -- "$@" "origin/${GITHUB_BASE_REF}..HEAD" ;;
   esac
-else
-  timber check
-fi""",
+fi
+timber "$@"
+""".rstrip(),
     ),
     "timber_commit_msg": (
         'steps["timber_commit_msg"].fix.command.argv.join(" ")',
