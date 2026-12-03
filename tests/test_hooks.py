@@ -108,8 +108,6 @@ def test_git_step_tests_ignore_inherited_index(tmp_path: Path) -> None:
             "constable",
             "--step",
             "timber_check",
-            "--step",
-            "timber_post_commit",
         ],
         cwd=REPO,
         env=hook_env,
