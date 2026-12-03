@@ -38,7 +38,7 @@ Amending hk's `Config.pkl` directly also works, but then its version must equal 
 | `gohawk` | `gohawk ./...` on `**/*.go` |
 | `mdlint` | `mdlint format --check` and `mdlint check --no-fix` to check, `mdlint format` and `mdlint check --fix` to fix, on `**/*.md` and `**/*.markdown` |
 | `skills_ref` | `agentskills validate` on each `**/SKILL.md`, no fix |
-| `timber_check` | `timber check` on commit messages ahead of upstream (or the PR range in GitHub Actions), no fix |
+| `timber_check` | `timber check` on commit messages ahead of upstream (or the PR range in GitHub Actions), with `--ci` when `CI` is set |
 | `timber_commit_msg` | `timber review commit-msg` in a `commit-msg` hook |
 | `timber_post_commit` | `timber check HEAD^..HEAD` in a `post-commit` hook, no fix |
 

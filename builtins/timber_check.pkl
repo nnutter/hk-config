@@ -3,8 +3,9 @@ import "../Config.pkl" as Config
 /// Checks commit messages ahead of upstream (or in a GitHub pull request) with
 /// timber.
 ///
-/// Locally, runs `timber check` (which defaults to `@{upstream}..HEAD`). In
-/// GitHub Actions pull requests (`GITHUB_BASE_REF` set), checks `HEAD^1..HEAD^2`
+/// Passes `--ci` when `CI` is set.
+/// The default range is `@{upstream}..HEAD`.
+/// In GitHub Actions pull requests (`GITHUB_BASE_REF` set), checks `HEAD^1..HEAD^2`
 /// for the default `refs/pull/*/merge` checkout (excluding GitHub's synthetic
 /// merge commit) or `origin/$GITHUB_BASE_REF..HEAD` when the PR head is checked
 /// out directly. PR workflows need `fetch-depth: 0` (and can set
@@ -13,14 +14,18 @@ timber_check = new Config.Step {
   check = new Config.CommandSpec {
     command =
       """
+      set -- check
+      if [ -n "${CI+x}" ]; then
+        set -- "$@" --ci
+      fi
+
       if [ -n "${GITHUB_BASE_REF:-}" ]; then
         case "${GITHUB_REF:-}" in
-          refs/pull/*/merge) timber check HEAD^1..HEAD^2 ;;
-          *) timber check "origin/${GITHUB_BASE_REF}..HEAD" ;;
+          refs/pull/*/merge) set -- "$@" HEAD^1..HEAD^2 ;;
+          *) set -- "$@" "origin/${GITHUB_BASE_REF}..HEAD" ;;
         esac
-      else
-        timber check
       fi
+      timber "$@"
       """
     effect = "read"
   }
