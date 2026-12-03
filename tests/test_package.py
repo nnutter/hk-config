@@ -98,10 +98,6 @@ timber "$@"
         'steps["timber_commit_msg"].fix.command.argv.join(" ")',
         "timber review commit-msg {{commit_msg_file}}",
     ),
-    "timber_post_commit": (
-        'steps["timber_post_commit"].check.command.argv.join(" ")',
-        "timber check HEAD^..HEAD",
-    ),
 }
 
 
@@ -205,12 +201,8 @@ HOOKS = {
         'Hooks.commitMsg().steps.containsKey("change-id")',
         "true",
     ),
-    "post-commit checks the HEAD commit message": (
-        'Hooks.postCommit().steps.containsKey("timber_post_commit")',
-        "true",
-    ),
     "all exposes every hook": (
-        'Hooks.all(List("go")).containsKey("post-commit")',
+        'List("check", "fix", "pre-commit", "commit-msg").fold(true, (ok, name) -> ok && Hooks.all(List("go")).containsKey(name))',
         "true",
     ),
 }

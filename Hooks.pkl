@@ -261,17 +261,10 @@ function commitMsg(): Config.Hook = new Config.Hook {
   steps { ["change-id"] = Extra.timber_commit_msg }
 }
 
-/// The post-commit hook, which checks the HEAD commit message, so it takes no
-/// groups.
-function postCommit(): Config.Hook = new Config.Hook {
-  steps { ["timber_post_commit"] = Extra.timber_post_commit }
-}
-
-/// All five hooks, with the same groups for each hook that takes them.
+/// All four hooks, with the same groups for each hook that takes them.
 function all(groups: List<String>): Mapping<String, Config.Hook> = new Mapping {
   ["check"] = check(groups)
   ["fix"] = fix(groups)
   ["pre-commit"] = preCommit(groups)
   ["commit-msg"] = commitMsg()
-  ["post-commit"] = postCommit()
 }

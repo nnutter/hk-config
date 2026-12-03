@@ -35,9 +35,6 @@ timber_check = import("builtins/timber_check.pkl").timber_check
 /// Adds a Gerrit-compatible Change-Id to a commit message.
 timber_commit_msg = import("builtins/timber_commit_msg.pkl").timber_commit_msg
 
-/// Checks the HEAD commit message with timber in a post-commit hook.
-timber_post_commit = import("builtins/timber_post_commit.pkl").timber_post_commit
-
 /// Checks protobuf APIs against Google's API Improvement Proposals.
 api_linter = import("builtins/api_linter.pkl").api_linter
 

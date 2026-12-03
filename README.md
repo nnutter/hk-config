@@ -40,7 +40,6 @@ Amending hk's `Config.pkl` directly also works, but then its version must equal 
 | `skills_ref` | `agentskills validate` on each `**/SKILL.md`, no fix |
 | `timber_check` | `timber check` on commit messages ahead of upstream (or the PR range in GitHub Actions), with `--ci` when `CI` is set |
 | `timber_commit_msg` | `timber review commit-msg` in a `commit-msg` hook |
-| `timber_post_commit` | `timber check HEAD^..HEAD` in a `post-commit` hook, no fix |
 
 The Go builtins run at the `go.mod` workspace and need a Go toolchain.
 `go_generate` only fixes, so a check hook skips it and the hooks that rewrite files run it first in the `go` group, before the steps that format its output.
@@ -100,8 +99,8 @@ import "package://github.com/nnutter/hk-config/releases/download/v<hk-version>-<
 hooks = Hooks.all(List("go", "python"))
 ```
 
-`Hooks.all(groups)` builds the `check`, `fix`, `pre-commit`, `commit-msg`, and `post-commit` hooks.
-`Hooks.check(groups)`, `Hooks.fix(groups)`, `Hooks.preCommit(groups)`, `Hooks.commitMsg()`, and `Hooks.postCommit()` build one hook each, for a config that sets them separately.
+`Hooks.all(groups)` builds the `check`, `fix`, `pre-commit`, and `commit-msg` hooks.
+`Hooks.check(groups)`, `Hooks.fix(groups)`, `Hooks.preCommit(groups)`, and `Hooks.commitMsg()` build one hook each, for a config that sets them separately.
 The argument is required because the Pkl evaluator inside hk has no default parameter values; `List()` runs the defaults alone.
 
 Each hook runs its own default steps, and `groups` adds more.
@@ -112,7 +111,6 @@ Each hook runs its own default steps, and `groups` adds more.
 | `fix` | the file defaults (`newlines` through `betterleaks`), running the fix commands |
 | `pre-commit` | the file defaults, with `betterleaks` over the staged files, staging the fixes |
 | `commit-msg` | `change-id` only, because it rewrites the message file |
-| `post-commit` | `timber_post_commit` only, checking `HEAD^..HEAD` |
 
 `jactionlint` is hk's builtin for `jdx/jactionlint`, a maintained fork of `actionlint` that also reads composite actions and Dependabot configuration.
 Its default profile checks more than `actionlint` did, and it rewrites files in the hooks that fix.
