@@ -252,7 +252,14 @@ function preCommit(groups: List<String>): Config.Hook = new Config.Hook {
   fix = true
   stage = true
   stash = "git"
-  steps = stepsFor(fileDefaults(), groups, true)
+  steps = (stepsFor(fileDefaults(), groups, true)) {
+    when (groups.contains("go")) {
+      ["fracture_check"] = (Extra.fracture_check) {
+        // Read the index after the preceding steps have staged their fixes.
+        exclusive = true
+      }
+    }
+  }
 }
 
 /// The commit-msg hook, which rewrites the message file, so it takes no groups.

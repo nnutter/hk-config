@@ -1,0 +1,9 @@
+import "../Config.pkl" as Config
+
+/// Checks the staged diff once for the entire repository.
+fracture_check = new Config.Step {
+  check = new Config.CommandSpec {
+    command = new Config.Command { argv = List("fracture", "check", "--staged") }
+    effect = "read"
+  }
+}

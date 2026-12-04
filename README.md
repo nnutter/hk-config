@@ -32,6 +32,7 @@ Amending hk's `Config.pkl` directly also works, but then its version must equal 
 | `api_linter` | `api-linter --set-exit-status` on `**/*.proto` |
 | `api_linter_buf` | `api-linter --set-exit-status` with a `buf build` descriptor set on `**/*.proto` |
 | `constable` | `constable ./...` to check, `constable -fix ./...` to fix, both with `-sumtype.default-signifies-exhaustive=false` and `-sumtype.include-shared-interfaces`, on `**/*.go` |
+| `fracture_check` | `fracture check --staged` on the repository's staged diff |
 | `go_imports` | `goimports -local "$(go list -m)" -l` and `-d` to check, `-w` to fix, on `**/*.go` |
 | `go_generate` | `go generate ./...` to fix, on `**/*.go`, `**/*.proto`, and the buf config |
 | `go_sec` | `gosec -severity high -quiet ./...` on `**/*.go` |
@@ -121,7 +122,7 @@ A consumer that switches to this template can therefore see findings they did no
 | Group | Steps |
 | --- | --- |
 | `agentskills` | `skills_ref` |
-| `go` | `go_generate`, `go_imports`, `go_fumpt`, `go_fix`, `constable`, `gomod_tidy`, `go_vet`, `staticcheck`, `go_vuln_check`, `go_sec`, `gohawk` |
+| `go` | `go_generate`, `go_imports`, `go_fumpt`, `go_fix`, `constable`, `gomod_tidy`, `go_vet`, `staticcheck`, `go_vuln_check`, `go_sec`, `gohawk`, plus `fracture_check` in `pre-commit` |
 | `json` | `oxfmt` over `json`, `jsonc`, `json5` |
 | `proto` | `buf_format`, `buf_lint`, `api_linter_buf` |
 | `python` | `ruff_format`, `ruff`, `ty` |
@@ -131,6 +132,8 @@ A consumer that switches to this template can therefore see findings they did no
 | `ts-backend` | `oxfmt`, `ox_lint`, `tsc` over `ts`, `mts`, `cts`, `js`, `mjs`, `cjs` |
 | `ts-frontend` | `oxfmt`, `ox_lint` over `jsx`, `tsx`, `vue`, `svelte`, `mdx`, `astro` |
 | `yaml` | `yamlfmt` |
+
+The `go` group's `pre-commit` hook requires `fracture` on `PATH` and checks the staged diff after hk stages fixes from the preceding steps.
 
 The `go` group's `constable` step embeds `testifylint` v0.0.1, while the removed `testifylint` pin named an older build of the fork.
 Version 0.0.1 also reports `useless-assert`, so a fix hook can exit 3 after `constable -fix` rewrites an assertion such as `assert.Equal(t, true, false)` to `assert.True(t, false)`.
