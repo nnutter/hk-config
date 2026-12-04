@@ -23,6 +23,9 @@ go_sec = import("builtins/go_sec.pkl").go_sec
 /// Lints Go code with constable: non-mutating contracts, complexity, and predicates.
 constable = import("builtins/constable.pkl").constable
 
+/// Checks the staged diff with fracture.
+fracture_check = import("builtins/fracture_check.pkl").fracture_check
+
 /// Finds resource-lifetime and concurrency bugs with gohawk.
 gohawk = import("builtins/gohawk.pkl").gohawk
 
