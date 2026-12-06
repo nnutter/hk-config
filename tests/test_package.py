@@ -87,8 +87,29 @@ fi
 
 if [ -n "${GITHUB_BASE_REF:-}" ]; then
   case "${GITHUB_REF:-}" in
-    refs/pull/*/merge) set -- "$@" HEAD^1..HEAD^2 ;;
-    *) set -- "$@" "origin/${GITHUB_BASE_REF}..HEAD" ;;
+    refs/pull/*/merge)
+      set -- "$@" HEAD^1..HEAD^2
+      ;;
+    *)
+      base=""
+      for ref in "refs/remotes/origin/${GITHUB_BASE_REF}" "refs/heads/${GITHUB_BASE_REF}"; do
+        if git rev-parse --verify --quiet "${ref}^{commit}" >/dev/null; then
+          base=$ref
+          break
+        fi
+      done
+      if [ -z "$base" ]; then
+        matches=$(git for-each-ref --format='%(refname)' "refs/remotes/*/${GITHUB_BASE_REF}")
+        if [ -n "$matches" ] && [ "$(printf '%s\\n' "$matches" | wc -l)" -eq 1 ]; then
+          base=$matches
+        fi
+      fi
+      if [ -z "$base" ]; then
+        printf 'timber_check: cannot resolve GITHUB_BASE_REF %s\\n' "$GITHUB_BASE_REF" >&2
+        exit 1
+      fi
+      set -- "$@" "${base}..HEAD"
+      ;;
   esac
 fi
 timber "$@"

@@ -7,9 +7,11 @@ import "../Config.pkl" as Config
 /// The default range is `@{upstream}..HEAD`.
 /// In GitHub Actions pull requests (`GITHUB_BASE_REF` set), checks `HEAD^1..HEAD^2`
 /// for the default `refs/pull/*/merge` checkout (excluding GitHub's synthetic
-/// merge commit) or `origin/$GITHUB_BASE_REF..HEAD` when the PR head is checked
-/// out directly. PR workflows need `fetch-depth: 0` (and can set
-/// `filter: blob:none`) so the commit history is present.
+/// merge commit) or `<base>..HEAD` when the PR head is checked out directly,
+/// resolving `<base>` from `origin/$GITHUB_BASE_REF`, local `$GITHUB_BASE_REF`,
+/// or a unique remote-tracking ref `refs/remotes/*/$GITHUB_BASE_REF`. PR
+/// workflows need `fetch-depth: 0` (and can set `filter: blob:none`) so the
+/// commit history is present.
 timber_check = new Config.Step {
   check = new Config.CommandSpec {
     command =
@@ -21,8 +23,29 @@ timber_check = new Config.Step {
 
       if [ -n "${GITHUB_BASE_REF:-}" ]; then
         case "${GITHUB_REF:-}" in
-          refs/pull/*/merge) set -- "$@" HEAD^1..HEAD^2 ;;
-          *) set -- "$@" "origin/${GITHUB_BASE_REF}..HEAD" ;;
+          refs/pull/*/merge)
+            set -- "$@" HEAD^1..HEAD^2
+            ;;
+          *)
+            base=""
+            for ref in "refs/remotes/origin/${GITHUB_BASE_REF}" "refs/heads/${GITHUB_BASE_REF}"; do
+              if git rev-parse --verify --quiet "${ref}^{commit}" >/dev/null; then
+                base=$ref
+                break
+              fi
+            done
+            if [ -z "$base" ]; then
+              matches=$(git for-each-ref --format='%(refname)' "refs/remotes/*/${GITHUB_BASE_REF}")
+              if [ -n "$matches" ] && [ "$(printf '%s\\n' "$matches" | wc -l)" -eq 1 ]; then
+                base=$matches
+              fi
+            fi
+            if [ -z "$base" ]; then
+              printf 'timber_check: cannot resolve GITHUB_BASE_REF %s\\n' "$GITHUB_BASE_REF" >&2
+              exit 1
+            fi
+            set -- "$@" "${base}..HEAD"
+            ;;
         esac
       fi
       timber "$@"
@@ -121,6 +144,77 @@ timber_check = new Config.Step {
         \(gitCommit) -m "Add feature" -m "Change-Id: I1234567890abcdef1234567890abcdef12345678"
         """
       expect { code = 0 }
+    }
+    ["check PR head checkout with local base"] = new Config.StepTest {
+      tmpdir = true
+      env {
+        ["GITHUB_BASE_REF"] = "main"
+        ["GITHUB_REF"] = "refs/heads/feature"
+      }
+      before =
+        """
+        \(gitInit)
+        \(gitCommit) -m "Initial commit"
+        git checkout -q -b feature
+        \(gitCommit) -m "Add feature" -m "Change-Id: I1234567890abcdef1234567890abcdef12345678"
+        """
+      expect { code = 0 }
+    }
+    ["check PR head checkout with non-origin remote"] = new Config.StepTest {
+      tmpdir = true
+      env {
+        ["GITHUB_BASE_REF"] = "main"
+        ["GITHUB_REF"] = "refs/heads/feature"
+      }
+      before =
+        """
+        \(gitInit)
+        \(gitCommit) -m "Initial commit"
+        git update-ref refs/remotes/upstream/main HEAD
+        git checkout -q -b feature
+        git branch -q -D main
+        \(gitCommit) -m "Add feature" -m "Change-Id: I1234567890abcdef1234567890abcdef12345678"
+        """
+      expect { code = 0 }
+    }
+    ["check PR head checkout with missing base"] = new Config.StepTest {
+      tmpdir = true
+      env {
+        ["GITHUB_BASE_REF"] = "missing"
+        ["GITHUB_REF"] = "refs/heads/feature"
+      }
+      before =
+        """
+        \(gitInit)
+        \(gitCommit) -m "Initial commit"
+        git checkout -q -b feature
+        \(gitCommit) -m "Add feature" -m "Change-Id: I1234567890abcdef1234567890abcdef12345678"
+        """
+      expect {
+        code = 1
+        stderr = "cannot resolve GITHUB_BASE_REF"
+      }
+    }
+    ["check PR head checkout with ambiguous remote base"] = new Config.StepTest {
+      tmpdir = true
+      env {
+        ["GITHUB_BASE_REF"] = "main"
+        ["GITHUB_REF"] = "refs/heads/feature"
+      }
+      before =
+        """
+        \(gitInit)
+        \(gitCommit) -m "Initial commit"
+        git update-ref refs/remotes/upstream/main HEAD
+        git update-ref refs/remotes/fork/main HEAD
+        git checkout -q -b feature
+        git branch -q -D main
+        \(gitCommit) -m "Add feature" -m "Change-Id: I1234567890abcdef1234567890abcdef12345678"
+        """
+      expect {
+        code = 1
+        stderr = "cannot resolve GITHUB_BASE_REF"
+      }
     }
   }
 }
