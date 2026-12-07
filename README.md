@@ -35,7 +35,7 @@ Amending hk's `Config.pkl` directly also works, but then its version must equal 
 | `fracture_check` | `fracture check --staged` on the repository's staged diff |
 | `go_imports` | `goimports -local "$(go list -m)" -l` and `-d` to check, `-w` to fix, on `**/*.go` |
 | `go_generate` | `go generate ./...` to fix, on `**/*.go`, `**/*.proto`, and the buf config |
-| `go_sec` | `gosec -severity high -quiet ./...` on `**/*.go` |
+| `go_sec` | `gosec -severity high -quiet -exclude-dir=.dagger ./...` on `**/*.go` |
 | `gohawk` | `gohawk ./...` on `**/*.go` |
 | `mdlint` | `mdlint format --check` and `mdlint check --no-fix` to check, `mdlint format` and `mdlint check --fix` to fix, on `**/*.md` and `**/*.markdown` |
 | `skills_ref` | `agentskills validate` on each `**/SKILL.md`, no fix |
