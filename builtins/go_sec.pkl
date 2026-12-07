@@ -5,11 +5,11 @@ import "../Config.pkl" as Config
 /// Scans Go code for high-severity security problems with gosec.
 ///
 /// hk's builtin runs `gosec ./...`, which also reports medium and low
-/// findings. This wrapper reports only high-severity findings and hides the
-/// progress log.
+/// findings. This wrapper reports only high-severity findings, hides the
+/// progress log, and excludes `.dagger` directories.
 go_sec: Config.Step = (Hk.go_sec) {
   check {
-    command = "gosec -severity high -quiet ./..."
+    command = "gosec -severity high -quiet -exclude-dir=.dagger ./..."
   }
   tests {
     local const skipsVerify =
@@ -45,6 +45,15 @@ go_sec: Config.Step = (Hk.go_sec) {
       write {
         ["go.mod"] = "module example.com/test\n\ngo 1.21\n"
         ["main.go"] = verifies
+      }
+      expect { code = 0 }
+    }
+    ["check excludes .dagger"] = new Config.StepTest {
+      tmpdir = true
+      write {
+        ["go.mod"] = "module example.com/test\n\ngo 1.21\n"
+        ["main.go"] = verifies
+        [".dagger/main.go"] = skipsVerify
       }
       expect { code = 0 }
     }

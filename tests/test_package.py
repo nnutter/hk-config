@@ -58,7 +58,7 @@ goimports -local "$(go list -m)" -w {{files}}""",
     ),
     "go_sec": (
         'steps["go_sec"].check.command',
-        "gosec -severity high -quiet ./...",
+        "gosec -severity high -quiet -exclude-dir=.dagger ./...",
     ),
     "go_generate": (
         'steps["go_generate"].fix.command.argv.join(" ")',
