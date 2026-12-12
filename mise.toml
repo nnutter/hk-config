@@ -1,6 +1,6 @@
 [tools]
 # keep in sync with the hk version pinned in Config.pkl
-hk = "2.15.0"
+hk = "2.16.0"
 "github:googleapis/api-linter" = "latest"
 # The release binary of gohawk reads the export data of an older Go, and the
 # Go of this repository writes a newer format, so gohawk is built from source.
