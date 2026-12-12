@@ -125,6 +125,129 @@ checksum_source = "mise-versions"
 url = "https://github.com/googleapis/api-linter/releases/download/v2.4.1/api-linter-2.4.1-darwin-amd64.tar.gz"
 url_api = "https://api.github.com/repos/googleapis/api-linter/releases/assets/689861461"
 
+[[tools."github:nnutter/constable"]]
+version = "0.12.0"
+backend = "github:nnutter/constable"
+specifiers = ["latest"]
+
+[tools."github:nnutter/constable"."platforms.linux-arm64"]
+checksum = "sha256:0c639306c4eac46197681e095497182887b30ce3e3f2f2f8107701ef1b4a7f08"
+url = "https://github.com/nnutter/constable/releases/download/v0.12.0/constable_v0.12.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/constable/releases/assets/863800103"
+provenance = "github-attestations"
+
+[tools."github:nnutter/constable"."platforms.linux-arm64-musl"]
+checksum = "sha256:0c639306c4eac46197681e095497182887b30ce3e3f2f2f8107701ef1b4a7f08"
+url = "https://github.com/nnutter/constable/releases/download/v0.12.0/constable_v0.12.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/constable/releases/assets/863800103"
+provenance = "github-attestations"
+
+[tools."github:nnutter/constable"."platforms.linux-x64"]
+checksum = "sha256:88102a0416208e9307d914a8dbbd9ecdba28ff21d5326b4696f7743c18f7a8c4"
+url = "https://github.com/nnutter/constable/releases/download/v0.12.0/constable_v0.12.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/constable/releases/assets/863800102"
+provenance = "github-attestations"
+
+[tools."github:nnutter/constable"."platforms.linux-x64-musl"]
+checksum = "sha256:88102a0416208e9307d914a8dbbd9ecdba28ff21d5326b4696f7743c18f7a8c4"
+url = "https://github.com/nnutter/constable/releases/download/v0.12.0/constable_v0.12.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/constable/releases/assets/863800102"
+provenance = "github-attestations"
+
+[tools."github:nnutter/constable"."platforms.macos-arm64"]
+checksum = "sha256:7d70447024d64340617ca7ea0ff739b677f05b876f401dfb884984a5dbdcf876"
+url = "https://github.com/nnutter/constable/releases/download/v0.12.0/constable_v0.12.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/constable/releases/assets/863800107"
+provenance = "github-attestations"
+
+[tools."github:nnutter/constable"."platforms.macos-x64"]
+checksum = "sha256:0dd5b3eb88717cb6ef07d3a394c0baef1a32caa54faf0502a05f6713b2f8f2fe"
+url = "https://github.com/nnutter/constable/releases/download/v0.12.0/constable_v0.12.0_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/constable/releases/assets/863800104"
+provenance = "github-attestations"
+
+[[tools."github:nnutter/mdlint"]]
+version = "0.4.5"
+backend = "github:nnutter/mdlint"
+specifiers = ["latest"]
+
+[tools."github:nnutter/mdlint"."platforms.linux-arm64"]
+checksum = "sha256:2cc8d015685434ee943acda1c30f5322b43a043fa4f2428cb9f24451e9ea6219"
+url = "https://github.com/nnutter/mdlint/releases/download/v0.4.5/mdlint-linux-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/mdlint/releases/assets/780332663"
+provenance = "github-attestations"
+
+[tools."github:nnutter/mdlint"."platforms.linux-arm64-musl"]
+checksum = "sha256:81436df2349e0a2c525dd0566487f5db68fe103baf1e1f1c3c9adf9a00879cfb"
+url = "https://github.com/nnutter/mdlint/releases/download/v0.4.5/mdlint-linux-aarch64-musl.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/mdlint/releases/assets/780331989"
+provenance = "github-attestations"
+
+[tools."github:nnutter/mdlint"."platforms.linux-x64"]
+checksum = "sha256:ce58622064dc50fc751a30747e6e9695e286f9db219771b2e147867a425557ac"
+url = "https://github.com/nnutter/mdlint/releases/download/v0.4.5/mdlint-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/mdlint/releases/assets/780331950"
+provenance = "github-attestations"
+
+[tools."github:nnutter/mdlint"."platforms.linux-x64-musl"]
+checksum = "sha256:6a01185fd7e7f6485b929bf82957241a6e126b4f0ca55d02a3b3328d6590d935"
+url = "https://github.com/nnutter/mdlint/releases/download/v0.4.5/mdlint-linux-x86_64-musl.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/mdlint/releases/assets/780332186"
+provenance = "github-attestations"
+
+[tools."github:nnutter/mdlint"."platforms.macos-arm64"]
+checksum = "sha256:20e615c9435a242ae5dc4600e4f7be880c8482471819e1664e2c436f2c8de90d"
+url = "https://github.com/nnutter/mdlint/releases/download/v0.4.5/mdlint-macos-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/mdlint/releases/assets/780336114"
+provenance = "github-attestations"
+
+[tools."github:nnutter/mdlint"."platforms.macos-x64"]
+checksum = "sha256:9d2308e182603288ea60808656517c0a8847aa689037d056080958d140960cda"
+url = "https://github.com/nnutter/mdlint/releases/download/v0.4.5/mdlint-macos-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/mdlint/releases/assets/780333438"
+provenance = "github-attestations"
+
+[[tools."github:nnutter/timber"]]
+version = "0.36.0"
+backend = "github:nnutter/timber"
+specifiers = ["latest"]
+
+[tools."github:nnutter/timber"."platforms.linux-arm64"]
+checksum = "sha256:c71080c8fc479233b7ff402e6990503847b18571828b364a24c1906ae34dcef6"
+url = "https://github.com/nnutter/timber/releases/download/v0.36.0/timber_v0.36.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/timber/releases/assets/863868266"
+provenance = "github-attestations"
+
+[tools."github:nnutter/timber"."platforms.linux-arm64-musl"]
+checksum = "sha256:c71080c8fc479233b7ff402e6990503847b18571828b364a24c1906ae34dcef6"
+url = "https://github.com/nnutter/timber/releases/download/v0.36.0/timber_v0.36.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/timber/releases/assets/863868266"
+provenance = "github-attestations"
+
+[tools."github:nnutter/timber"."platforms.linux-x64"]
+checksum = "sha256:9341b264d319eedcbe8be7332a31d97d4ee941170d126c8c9bdabd7273a50b1c"
+url = "https://github.com/nnutter/timber/releases/download/v0.36.0/timber_v0.36.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/timber/releases/assets/863868229"
+provenance = "github-attestations"
+
+[tools."github:nnutter/timber"."platforms.linux-x64-musl"]
+checksum = "sha256:9341b264d319eedcbe8be7332a31d97d4ee941170d126c8c9bdabd7273a50b1c"
+url = "https://github.com/nnutter/timber/releases/download/v0.36.0/timber_v0.36.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/timber/releases/assets/863868229"
+provenance = "github-attestations"
+
+[tools."github:nnutter/timber"."platforms.macos-arm64"]
+checksum = "sha256:04606a7d96aa6184dc56d8a85fd0f531ce28fcfb880a67b48d0ebb4e5f53e651"
+url = "https://github.com/nnutter/timber/releases/download/v0.36.0/timber_v0.36.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/timber/releases/assets/863868224"
+provenance = "github-attestations"
+
+[tools."github:nnutter/timber"."platforms.macos-x64"]
+checksum = "sha256:c1d7bb1f44aef63bddbb5b067d4a5fde063f35a6f5740d453b0408d4ba1b676b"
+url = "https://github.com/nnutter/timber/releases/download/v0.36.0/timber_v0.36.0_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/nnutter/timber/releases/assets/863868236"
+provenance = "github-attestations"
+
 [[tools."github:securego/gosec"]]
 version = "2.30.0"
 backend = "github:securego/gosec"
@@ -322,129 +445,6 @@ checksum = "sha256:a383f17a2d5cc1b26bc5a0e531175704a94ac2b08abbb5f6d46027f36fa3a
 url = "https://github.com/jdx/jactionlint/releases/download/v2.7.0/jactionlint_2.7.0_darwin_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
-
-[[tools."packslip:nnutter/constable"]]
-version = "0.10.3"
-backend = "packslip:nnutter/constable"
-specifiers = ["latest"]
-
-[tools."packslip:nnutter/constable"."platforms.linux-arm64"]
-checksum = "sha256:76eef7d7f9561bd57702e765eb508a6216e5e1b3aab2951a850700f9160d52b1"
-url = "https://github.com/nnutter/constable/releases/download/v0.10.3/constable_v0.10.3_linux_arm64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/constable/.github/workflows/release.yaml"
-repository_ids = { repository = "1251769953" }
-
-[tools."packslip:nnutter/constable"."platforms.linux-arm64-musl"]
-checksum = "sha256:76eef7d7f9561bd57702e765eb508a6216e5e1b3aab2951a850700f9160d52b1"
-url = "https://github.com/nnutter/constable/releases/download/v0.10.3/constable_v0.10.3_linux_arm64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/constable/.github/workflows/release.yaml"
-repository_ids = { repository = "1251769953" }
-
-[tools."packslip:nnutter/constable"."platforms.linux-x64"]
-checksum = "sha256:4ce6020a0432d8c7052d2b710f06ab852d56ec0ff67dfd46a8de2d50370f10eb"
-url = "https://github.com/nnutter/constable/releases/download/v0.10.3/constable_v0.10.3_linux_amd64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/constable/.github/workflows/release.yaml"
-repository_ids = { repository = "1251769953" }
-
-[tools."packslip:nnutter/constable"."platforms.linux-x64-musl"]
-checksum = "sha256:4ce6020a0432d8c7052d2b710f06ab852d56ec0ff67dfd46a8de2d50370f10eb"
-url = "https://github.com/nnutter/constable/releases/download/v0.10.3/constable_v0.10.3_linux_amd64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/constable/.github/workflows/release.yaml"
-repository_ids = { repository = "1251769953" }
-
-[tools."packslip:nnutter/constable"."platforms.macos-arm64"]
-checksum = "sha256:fe2a3c87163d8609bf9a1b61ec7ac78bd1573584b2a59e08365989fb0140d159"
-url = "https://github.com/nnutter/constable/releases/download/v0.10.3/constable_v0.10.3_darwin_arm64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/constable/.github/workflows/release.yaml"
-repository_ids = { repository = "1251769953" }
-
-[tools."packslip:nnutter/constable"."platforms.macos-x64"]
-checksum = "sha256:4829be9bbfc622c0639d59a2aa9f44146ab321bf21ed34e0b26e69ea282cbb7f"
-url = "https://github.com/nnutter/constable/releases/download/v0.10.3/constable_v0.10.3_darwin_amd64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/constable/.github/workflows/release.yaml"
-repository_ids = { repository = "1251769953" }
-
-[[tools."packslip:nnutter/mdlint"]]
-version = "0.4.5"
-backend = "packslip:nnutter/mdlint"
-specifiers = ["latest"]
-
-[tools."packslip:nnutter/mdlint"."platforms.linux-arm64"]
-checksum = "sha256:2cc8d015685434ee943acda1c30f5322b43a043fa4f2428cb9f24451e9ea6219"
-url = "https://github.com/nnutter/mdlint/releases/download/v0.4.5/mdlint-linux-aarch64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/mdlint/.github/workflows/tag.yml"
-repository_ids = { repository = "1408036718" }
-
-[tools."packslip:nnutter/mdlint"."platforms.linux-arm64-musl"]
-checksum = "sha256:81436df2349e0a2c525dd0566487f5db68fe103baf1e1f1c3c9adf9a00879cfb"
-url = "https://github.com/nnutter/mdlint/releases/download/v0.4.5/mdlint-linux-aarch64-musl.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/mdlint/.github/workflows/tag.yml"
-repository_ids = { repository = "1408036718" }
-
-[tools."packslip:nnutter/mdlint"."platforms.linux-x64"]
-checksum = "sha256:ce58622064dc50fc751a30747e6e9695e286f9db219771b2e147867a425557ac"
-url = "https://github.com/nnutter/mdlint/releases/download/v0.4.5/mdlint-linux-x86_64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/mdlint/.github/workflows/tag.yml"
-repository_ids = { repository = "1408036718" }
-
-[tools."packslip:nnutter/mdlint"."platforms.linux-x64-musl"]
-checksum = "sha256:6a01185fd7e7f6485b929bf82957241a6e126b4f0ca55d02a3b3328d6590d935"
-url = "https://github.com/nnutter/mdlint/releases/download/v0.4.5/mdlint-linux-x86_64-musl.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/mdlint/.github/workflows/tag.yml"
-repository_ids = { repository = "1408036718" }
-
-[tools."packslip:nnutter/mdlint"."platforms.macos-arm64"]
-checksum = "sha256:20e615c9435a242ae5dc4600e4f7be880c8482471819e1664e2c436f2c8de90d"
-url = "https://github.com/nnutter/mdlint/releases/download/v0.4.5/mdlint-macos-aarch64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/mdlint/.github/workflows/tag.yml"
-repository_ids = { repository = "1408036718" }
-
-[tools."packslip:nnutter/mdlint"."platforms.macos-x64"]
-checksum = "sha256:9d2308e182603288ea60808656517c0a8847aa689037d056080958d140960cda"
-url = "https://github.com/nnutter/mdlint/releases/download/v0.4.5/mdlint-macos-x86_64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/mdlint/.github/workflows/tag.yml"
-repository_ids = { repository = "1408036718" }
-
-[[tools."packslip:nnutter/timber"]]
-version = "0.30.3"
-backend = "packslip:nnutter/timber"
-specifiers = ["latest"]
-
-[tools."packslip:nnutter/timber"."platforms.linux-arm64"]
-checksum = "sha256:e17c206b04771712e665f57c7c813b2fb01383a274afaf5140552d9af25ef7d2"
-url = "https://github.com/nnutter/timber/releases/download/v0.30.3/timber_v0.30.3_linux_arm64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/timber/.github/workflows/release.yaml"
-repository_ids = { repository = "1218412975" }
-
-[tools."packslip:nnutter/timber"."platforms.linux-arm64-musl"]
-checksum = "sha256:e17c206b04771712e665f57c7c813b2fb01383a274afaf5140552d9af25ef7d2"
-url = "https://github.com/nnutter/timber/releases/download/v0.30.3/timber_v0.30.3_linux_arm64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/timber/.github/workflows/release.yaml"
-repository_ids = { repository = "1218412975" }
-
-[tools."packslip:nnutter/timber"."platforms.linux-x64"]
-checksum = "sha256:fdd8e9ad8221bedf8d7fa85047207d87c9fa7a27de679ea2179a28c78fd947b5"
-url = "https://github.com/nnutter/timber/releases/download/v0.30.3/timber_v0.30.3_linux_amd64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/timber/.github/workflows/release.yaml"
-repository_ids = { repository = "1218412975" }
-
-[tools."packslip:nnutter/timber"."platforms.linux-x64-musl"]
-checksum = "sha256:fdd8e9ad8221bedf8d7fa85047207d87c9fa7a27de679ea2179a28c78fd947b5"
-url = "https://github.com/nnutter/timber/releases/download/v0.30.3/timber_v0.30.3_linux_amd64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/timber/.github/workflows/release.yaml"
-repository_ids = { repository = "1218412975" }
-
-[tools."packslip:nnutter/timber"."platforms.macos-arm64"]
-checksum = "sha256:0ef94e2baa4d228d1cce70ae38be487b4c89da6309cf549ab2a7a382701e67e5"
-url = "https://github.com/nnutter/timber/releases/download/v0.30.3/timber_v0.30.3_darwin_arm64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/timber/.github/workflows/release.yaml"
-repository_ids = { repository = "1218412975" }
-
-[tools."packslip:nnutter/timber"."platforms.macos-x64"]
-checksum = "sha256:55a1b87c385ab47d925e52e139ddabeb08d4e2643e962a1030364de20d4c6a8f"
-url = "https://github.com/nnutter/timber/releases/download/v0.30.3/timber_v0.30.3_darwin_amd64.tar.gz"
-signer = "sigstore-oidc:https://github.com/nnutter/timber/.github/workflows/release.yaml"
-repository_ids = { repository = "1218412975" }
 
 [[tools.pkl]]
 version = "0.33.1"
