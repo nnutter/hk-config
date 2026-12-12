@@ -6,6 +6,9 @@ hk = "2.15.0"
 # Go of this repository writes a newer format, so gohawk is built from source.
 "go:github.com/kojah/gohawk" = "latest"
 "github:nnutter/constable" = { version = "latest", "minimum_release_age" = "0" }
+# The go group's pre-commit hook runs `fracture check --staged`, so every
+# checkout that commits through the hooks needs this tool, including CI.
+"github:nnutter/fracture" = { version = "latest", "minimum_release_age" = "0" }
 "github:nnutter/mdlint" = { version = "latest", "minimum_release_age" = "0" }
 "github:nnutter/timber" = { version = "latest", "minimum_release_age" = "0" }
 "github:securego/gosec" = "latest"
