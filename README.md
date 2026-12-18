@@ -87,8 +87,7 @@ mise use go@latest
 
 `betterleaks` is the maintained successor to `gitleaks`, from the same authors.
 The hook templates use the `betterleaks` builtin of hk, so they scan the files that the hook selects.
-gitleaks loads `.gitleaks.toml` from the target directory on its own.
-betterleaks loads that file only with `--unsafe-auto-load-config`, and the builtin of hk does not set the flag, so a repository with such a file has to set the flag in its own step.
+betterleaks 2 does not load a config file on its own, and the builtin of hk does not pass one, so a repository with its own rules sets `config` in its own step, for example `(Builtins.betterleaks) { config = ".betterleaks.toml" }`.
 
 ## Hooks
 

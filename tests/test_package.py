@@ -204,11 +204,11 @@ HOOKS = {
     ),
     "fix scans the files for secrets": (
         'Hooks.fix(List()).steps["betterleaks"].check.command.argv.join(" ")',
-        "betterleaks dir --redact --verbose --no-banner {{files}}",
+        "betterleaks fs --log-level=warn --redact --no-banner -- {{files}}",
     ),
     "pre-commit scans the staged files for secrets": (
         'Hooks.preCommit(List()).steps["betterleaks"].check.command.argv.join(" ")',
-        "betterleaks dir --redact --verbose --no-banner {{files}}",
+        "betterleaks fs --log-level=warn --redact --no-banner -- {{files}}",
     ),
     "pre-commit orders ts-backend": (
         'Hooks.preCommit(List("ts-backend")).steps["tsc"].depends',
