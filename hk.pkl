@@ -7,7 +7,7 @@
 // the config.
 amends "Config.pkl"
 
-import "package://github.com/jdx/hk/releases/download/v2.17.0/hk@2.17.0#/Builtins.pkl" as Hk
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl" as Hk
 
 import "Builtins.pkl" as Extra
 import "Hooks.pkl" as Hooks
@@ -18,22 +18,24 @@ import "Hooks.pkl" as Hooks
 // tests inside the steps that a group adds. The `proto` group brings
 // `api_linter_buf`, so the plain `api_linter` is added here to keep its tests.
 // `hk_test` runs the tests inside each builtin, so it belongs to the hooks
-// that run commands.
+// that run commands. Its tests create scratch repositories, which need a clean
+// Git environment so they do not re-initialize this repository.
+local hkTest = (Hk.hk_test) { clean_git_env = true }
 hooks = (Hooks.all(List("go", "agentskills", "proto", "python"))) {
   ["check"] {
     steps {
-      ["hk_test"] = Hk.hk_test
+      ["hk_test"] = hkTest
       ["api_linter"] = Extra.api_linter
     }
   }
   ["fix"] {
     steps {
-      ["hk_test"] = Hk.hk_test
+      ["hk_test"] = hkTest
     }
   }
   ["pre-commit"] {
     steps {
-      ["hk_test"] = Hk.hk_test
+      ["hk_test"] = hkTest
     }
   }
 }

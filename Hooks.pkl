@@ -13,7 +13,7 @@
 /// ```
 module hk_config.Hooks
 
-import "package://github.com/jdx/hk/releases/download/v2.17.0/hk@2.17.0#/Builtins.pkl" as Hk
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl" as Hk
 
 import "Builtins.pkl" as Extra
 import "Config.pkl" as Config
@@ -73,7 +73,7 @@ local function fileDefaults(): List<NamedStep> =
     new NamedStep { name = "pkl"; after = "pkl_format"; step = Hk.pkl },
     new NamedStep { name = "mdlint"; after = "trailing_whitespace"; step = Extra.mdlint },
     new NamedStep { name = "mise"; after = "trailing_whitespace"; step = Hk.mise },
-    new NamedStep { name = "jactionlint"; after = "trailing_whitespace"; step = Hk.jactionlint },
+    new NamedStep { name = "arbitre"; after = "trailing_whitespace"; step = Hk.arbitre },
     new NamedStep { name = "betterleaks"; step = Hk.betterleaks },
   )
 
