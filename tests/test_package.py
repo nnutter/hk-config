@@ -280,14 +280,26 @@ def release(package: Package, tmp_path_factory: pytest.TempPathFactory):
         server.server_close()
 
 
-def pkl_eval(release: str, work: Path, *args: str) -> subprocess.CompletedProcess[str]:
+@pytest.fixture(scope="session")
+def pkl_cache(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """A fresh cache that lives for one test session.
+
+    Starting empty means no test evaluates a package cached by an earlier session,
+    while reusing it within the session fetches the fixed upstream hk release once
+    instead of once per test case.
+    """
+    return tmp_path_factory.mktemp("pkl-cache")
+
+
+def pkl_eval(
+    release: str, cache: Path, work: Path, *args: str
+) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [
             "pkl",
             "eval",
             *args,
-            # Ignore any cached copy so the packaged bytes are what is evaluated.
-            "--no-cache",
+            f"--cache-dir={cache}",
             "--allowed-resources=.*",
             f"--http-rewrite=https://{PACKAGE_HOST}/={release}",
             f"--http-rewrite={GITHUB_RELEASE}={release}",
@@ -306,6 +318,7 @@ def pkl_eval(release: str, work: Path, *args: str) -> subprocess.CompletedProces
 def test_consumer_resolves_builtin(
     package: Package,
     release: str,
+    pkl_cache: Path,
     tmp_path: Path,
     step: str,
     expression: str,
@@ -328,7 +341,7 @@ steps {{
 }}
 '''
     )
-    result = pkl_eval(release, tmp_path, str(consumer), "-x", expression)
+    result = pkl_eval(release, pkl_cache, tmp_path, str(consumer), "-x", expression)
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == expected_command
 
@@ -354,24 +367,25 @@ import "{uri}#/Hooks.pkl" as Hooks
 def test_consumer_resolves_hooks(
     package: Package,
     release: str,
+    pkl_cache: Path,
     tmp_path: Path,
     expression: str,
     expected: str,
 ) -> None:
     """The packaged hooks module answers the way the templates promise."""
     consumer = hooks_consumer(package, tmp_path)
-    result = pkl_eval(release, tmp_path, str(consumer), "-x", expression)
+    result = pkl_eval(release, pkl_cache, tmp_path, str(consumer), "-x", expression)
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == expected
 
 
 def test_consumer_rejects_an_unknown_group(
-    package: Package, release: str, tmp_path: Path
+    package: Package, release: str, pkl_cache: Path, tmp_path: Path
 ) -> None:
     """A misspelled group fails with the group names, not with a quiet no-op."""
     consumer = hooks_consumer(package, tmp_path)
     result = pkl_eval(
-        release, tmp_path, str(consumer), "-x", 'Hooks.check(List("nope"))'
+        release, pkl_cache, tmp_path, str(consumer), "-x", 'Hooks.check(List("nope"))'
     )
     assert result.returncode != 0
     assert "is not a group" in result.stderr
