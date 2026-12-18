@@ -194,13 +194,13 @@ HOOKS = {
         'Hooks.fix(List()).steps["pkl"].depends',
         'List("pkl_format")',
     ),
-    "defaults lint the workflows with jactionlint": (
-        'Hooks.check(List()).steps["jactionlint"].check.command.argv.join(" ")',
-        "jactionlint --format gcc {{files}}",
+    "defaults lint the workflows with arbitre": (
+        'Hooks.check(List()).steps["arbitre"].check.command.argv.join(" ")',
+        "arbitre --format sarif {{files}}",
     ),
     "the secrets scan waits for the last default fixer": (
         'Hooks.fix(List()).steps["betterleaks"].depends',
-        'List("jactionlint")',
+        'List("arbitre")',
     ),
     "fix scans the files for secrets": (
         'Hooks.fix(List()).steps["betterleaks"].check.command.argv.join(" ")',

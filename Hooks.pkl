@@ -73,7 +73,7 @@ local function fileDefaults(): List<NamedStep> =
     new NamedStep { name = "pkl"; after = "pkl_format"; step = Hk.pkl },
     new NamedStep { name = "mdlint"; after = "trailing_whitespace"; step = Extra.mdlint },
     new NamedStep { name = "mise"; after = "trailing_whitespace"; step = Hk.mise },
-    new NamedStep { name = "jactionlint"; after = "trailing_whitespace"; step = Hk.jactionlint },
+    new NamedStep { name = "arbitre"; after = "trailing_whitespace"; step = Hk.arbitre },
     new NamedStep { name = "betterleaks"; step = Hk.betterleaks },
   )
 
