@@ -7,7 +7,7 @@
 // the config.
 amends "Config.pkl"
 
-import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl" as Hk
+import "package://github.com/jdx/hk/releases/download/v2.19.0/hk@2.19.0#/Builtins.pkl" as Hk
 
 import "Builtins.pkl" as Extra
 import "Hooks.pkl" as Hooks
